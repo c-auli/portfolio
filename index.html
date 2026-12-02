@@ -1,52 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Password</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="padlock.svg" type="image/svg+xml">
-    <script type="text/javascript" src="sha256.js"></script>
-  </head>
-  <body>
-    <form id="form">
-      <p id="message">Please enter your password.</p>
-      <input type="password" placeholder="password" id="password">
-    </form>
-    <script>
-      function hash(text) {
-        const sha = new jsSHA('SHA-256', 'TEXT');
-        sha.update(text);
-        return sha.getHash('HEX');
-      }
-      function auth(password) {
-        const url = hash(password);
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', url);
-        xhr.send();
-        xhr.onload = function () {
-          if (xhr.readyState === 4 && xhr.status === 200) {
-            window.location = url;
-          } else {
-            const message = document.getElementById('message');
-            const input = document.getElementById('password');
-            message.innerHTML = 'Wrong password! Try again.';
-            input.value = '';
-          }
-        };
-        xhr.onerror = function () {
-          const message = document.getElementById('message');
-          message.innerHTML = 'Sorry, ERROR !';
-        };
-      }
-      const form = document.getElementById('form');
-      form.addEventListener('submit', function (event) {
-        const password = document.getElementById('password').value;
-        auth(password);
-        event.preventDefault();
-      });
-    </script>
-  </body>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <title>Shiori Furukawa ポートフォリオ</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="css/ress.css" media="all" rel="stylesheet" type="text/css" />
+  <link href="css/style.css" media="all" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div class="wrapper">
+
+    <!-- header -->
+    <header class="header ">
+      <div class="container">
+        <h1 class="header-logo">
+          <a href="./">Shiori Furukawa</a>
+        </h1>
+        <nav class="gnav">
+          <ul class="gnav-list">
+            <li class="gnav-item"><a href="./index.html#works">WORKS</a></li>
+            <li class="gnav-item"><a href="./index.html#about">ABOUT</a></li>
+            <li class="gnav-item"><a href="./index.html#contact">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- /header -->
+
+    <main class="content">
+
+      <!-- mv -->
+      <div class="mv fade">
+        <div class="mv-container">
+          <p class="mv-title">Web制作・実装を基盤に、<br>サービス改善から業務改善まで。</p>
+          <p class="mv-subtitle">Web制作・運用領域で約19年。情報設計、デザイン・実装、データ分析、制作基盤の改善を一貫して担当。</p>
+        </div>
+      </div>
+      <!-- /mv -->
+
+      <!-- works -->
+      <section class="works section" id="works">
+        <div class="container">
+          <h2 class="title">WORKS</h2>
+          <div class="works-list fade">
+            <a class="works-item" href="recruit.html">
+              <div class="works-img"><img src="img/recruit_thumb.png" alt="ジー・プラン 採用サイト" /></div>
+              <p class="works-name">自社採用サイトリニューアル</p>
+              <p class="works-info">Webサイトリニューアル</p>
+            </a>
+            <a class="works-item" href="bento.html">
+              <div class="works-img"><img src="img/thumb_bento.png" alt="HTMLメール販促クリエイティブ改善" /></div>
+              <p class="works-name">HTMLメール販促クリエイティブ改善</p>
+              <p class="works-info">HTMLメール制作・行動分析</p>
+            </a>
+            <a class="works-item" href="smartband.html">
+              <div class="works-img"><img src="img/smartband_thumb.png" alt="スマートバンド製品紹介ページ" /></div>
+              <p class="works-name">スマートバンド製品紹介ページ</p>
+              <p class="works-info">Webサイト新規制作</p>
+            </a>
+            <a class="works-item" href="technology.html">
+              <div class="works-img"><img src="img/no_image.png" alt="実装・制作基盤の改善" /></div>
+              <p class="works-name">実装・制作基盤の改善</p>
+              <p class="works-info">Webサイトリニューアル</p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- /works -->
+
+      <!-- about -->
+      <section class="about section fade" id="about">
+        <div class="container">
+          <h2 class="title">ABOUT</h2>
+          <div class="profile">
+            <p class="profile-img">
+              <img src="img/profile.jpg" alt="">
+            </p>
+            <div class="profile-body">
+              <p>
+                古川 志織<br>
+                1981年10月30日生まれ
+              </p>
+              <p>
+                BIGLOBE（派遣先）では、付加価値サービスを中心としたWebサイトやHTMLメールの制作・運用、データ分析に基づく改善を担当。<br>
+                2024年9月よりジー・プラン株式会社に勤務。Web制作・実装に加え、制作ディレクション、コードレビュー、制作環境や業務プロセスの改善にも取り組む。<br>
+                必要な技術を自ら学び、課題に応じた解決策を考え、実装から運用の仕組み化まで取り組めることが強み。
+              </p>
+              <p>
+                旅と犬とプロ野球が好き。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /about -->
+
+      <!-- contact -->
+      <section class="contact section fade" id="contact">
+        <div class="container">
+          <h2 class="title">CONTACT</h2>
+          <div class="contact-list">
+            <span class="contact-item">cauli1030@gmail.com</span>
+          </div>
+        </div>
+      </section>
+      <!-- /contact -->
+      <div class="page-top" id="js-page-top">
+        <span class="material-icons-outlined">expand_less</span>
+      </div>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="copyright">&copy;Shiori Furukawa</div>
+    </footer>
+    <!-- /footer -->
+
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script type='text/javascript' src="js/script.js"></script>
+</body>
 </html>
